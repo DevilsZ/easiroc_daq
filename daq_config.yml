@@ -1,0 +1,41 @@
+# DAQ の設定 (接続先・読み出し項目・HV・ラン)。
+# EASIROC のレジスタ設定 (しきい値・ゲインなど) は従来どおり yaml_parent/ yaml_child/ yaml_common/ に書く。
+# パスはこのファイルからの相対パス。
+
+modules:
+  parent:                      # 自分でトリガーを作る (yaml_parent: Trigger Mode 0, PLA 有効)
+    host: 192.168.10.18
+    tcp_port: 24
+    udp_port: 4660
+    register_dir: yaml_parent
+    hv_v: 41.0                 # 測定時の HV (GUI の初期値、CLI の run --hv で使う)
+  child:                       # 親機のトリガーで動く (yaml_child: Trigger Mode 2)
+    host: 192.168.10.17
+    tcp_port: 24
+    udp_port: 4660
+    register_dir: yaml_child
+    hv_v: 43.0
+
+common_dir: yaml_common
+
+readout:                       # 旧 .rc ファイルに相当
+  adc: true
+  tdc: false
+  scaler: true
+  stp: true                    # 親機・子機の対応付けに使う nev が入るので必ず true
+  stp_mode: 0
+
+run:
+  output_dir: data
+  events_per_file: 1000
+  n_files: 0                   # 0 = 停止するまで
+  child_drain_s: 1.0           # 親機を止めた後、子機の残りデータを待つ秒数
+  max_consecutive_errors: 3    # 連続でこの回数失敗したらランを止める
+  record_monitor: true         # ファイルごとに HV・電流・温度を <ラン名>_monitor.csv に記録
+
+hv:
+  ramp_step_v: 10.0
+  ramp_wait_s: 1.0
+  current_limit_ua: 20.0
+  overshoot_v: 5.0
+  off_on_exit: true            # 終了時 (CLI の run 終了・Ctrl+C を含む) に HV を 0 V へ

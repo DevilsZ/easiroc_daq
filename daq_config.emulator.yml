@@ -1,0 +1,41 @@
+# エミュレータ (python -m easiroc emulator) と組み合わせて試すための設定。
+#   ターミナル 1:  python -m easiroc emulator --rate 5 --drop 0.001 --extra 0.001
+#   ターミナル 2:  python -m easiroc --config daq_config.emulator.yml gui
+
+modules:
+  parent:
+    host: 127.0.0.1
+    tcp_port: 10024
+    udp_port: 14660
+    register_dir: yaml_parent
+    hv_v: 41.0
+  child:
+    host: 127.0.0.1
+    tcp_port: 20024
+    udp_port: 24660
+    register_dir: yaml_child
+    hv_v: 43.0
+
+common_dir: yaml_common
+
+readout:
+  adc: true
+  tdc: false
+  scaler: true
+  stp: true
+  stp_mode: 0
+
+run:
+  output_dir: data_emulator
+  events_per_file: 200
+  n_files: 3
+  child_drain_s: 0.5
+  max_consecutive_errors: 3
+  record_monitor: true
+
+hv:
+  ramp_step_v: 10.0
+  ramp_wait_s: 0.2
+  current_limit_ua: 20.0
+  overshoot_v: 5.0
+  off_on_exit: true

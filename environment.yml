@@ -1,0 +1,12 @@
+# conda 環境の定義。導入時に 1 回だけ:
+#   conda env create -f environment.yml
+#   conda activate easiroc-daq
+# Raspberry Pi 4 では 64 bit 版 Raspberry Pi OS + Miniforge を使う (32 bit 版は不可)。
+name: easiroc-daq
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pyyaml>=6.0
+  - pyside6>=6.5   # GUI (Qt)。CLI だけ使うなら無くても動く
+  - pytest>=7      # テスト用
